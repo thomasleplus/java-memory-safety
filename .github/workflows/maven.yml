@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           IFS=$'\n\t'
           echo "REPOSITORY=${GITHUB_REPOSITORY#*/}" >> "${GITHUB_ENV}"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -63,7 +63,7 @@ jobs:
           IFS=$'\n\t'
           echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)" >> "${GITHUB_ENV}"
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -71,7 +71,7 @@ jobs:
         # The build redirects the local repo to .m2/repository (see
         # -Dmaven.repo.local in MAVEN_OPTS), so cache it at the location the
         # build actually uses rather than setup-java's default ~/.m2/repository.
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: .m2/repository
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
@@ -111,7 +111,7 @@ jobs:
           IFS=$'\n\t'
           echo "ARTIFACT_NAME=${{ matrix.subproject }}-${{ matrix.java }}" | sed -e 's!/!-!g' >> "${GITHUB_ENV}"
       - name: Upload artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ matrix.subproject }}/target/
@@ -131,7 +131,7 @@ jobs:
           set -euo pipefail
           IFS=$'\n\t'
           echo "REPOSITORY=${GITHUB_REPOSITORY#*/}" >> "${GITHUB_ENV}"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -141,7 +141,7 @@ jobs:
           IFS=$'\n\t'
           echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)" >> "${GITHUB_ENV}"
       - name: Set up JDK 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 17
@@ -150,7 +150,7 @@ jobs:
         # jobs race to save it, only the first save of a given key wins, and
         # the 36 matrix jobs would almost always get there first, so this
         # build's dependencies would never make it into a cache.
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: .m2/repository
           key: ${{ runner.os }}-plugins-maven-${{ hashFiles('**/pom.xml') }}
@@ -165,7 +165,7 @@ jobs:
           # shellcheck disable=SC2086 # [Double quote to prevent globbing and word splitting]: splitting is desired for MAVEN_CLI_OPTS
           ./mvnw ${MAVEN_CLI_OPTS} verify
       - name: Upload artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: unsafe-plugin
           path: spotbugs/target/
