@@ -2,8 +2,9 @@
 
 A study of the limits of Java's memory safety.
 
-[![Maven](https://github.com/thomasleplus/java-memory-safety/workflows/Maven/badge.svg)](https://github.com/thomasleplus/java-memory-safety/actions?query=workflow:"Maven")
-[![Pages](https://github.com/thomasleplus/java-memory-safety/workflows/Pages/badge.svg)](https://github.com/thomasleplus/java-memory-safety/actions?query=workflow:"Pages")
+[![Maven](https://github.com/thomasleplus/java-memory-safety/actions/workflows/maven.yml/badge.svg?branch=main)](https://github.com/thomasleplus/java-memory-safety/actions?query=workflow:"Maven"+branch:main)
+[![Pages](https://github.com/thomasleplus/java-memory-safety/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/thomasleplus/java-memory-safety/actions?query=workflow:"Pages"+branch:main)
+[![NPM](https://github.com/thomasleplus/java-memory-safety/actions/workflows/npm.yml/badge.svg?branch=main)](https://github.com/thomasleplus/java-memory-safety/actions?query=workflow:"NPM"+branch:main)
 
 ## Goals
 
