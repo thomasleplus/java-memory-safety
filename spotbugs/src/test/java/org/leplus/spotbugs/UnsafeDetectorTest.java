@@ -37,7 +37,7 @@ class UnsafeDetectorTest {
   void testBadCaseSun() {
     performAnalysis("org/leplus/spotbugs/BadCaseSun.class");
     assertNumOfCTBugs(1);
-    assertCTBugInLine(30);
+    assertCTBugInLine(28);
   }
 
   /** Tests the bad case for {@code sun.misc.Unsafe} with a fully qualified name. */
@@ -45,7 +45,7 @@ class UnsafeDetectorTest {
   void testBadCaseSunQualified() {
     performAnalysis("org/leplus/spotbugs/BadCaseSunQualified.class");
     assertNumOfCTBugs(1);
-    assertCTBugInLine(30);
+    assertCTBugInLine(28);
   }
 
   private void performAnalysis(@SlashedClassName final String... analyzeMe) {
