@@ -34,6 +34,8 @@ jobs:
   maven:
     runs-on: ubuntu-latest
     strategy:
+      # Let the other jobs finish when one fails (e.g. on a flaky download)
+      fail-fast: false
       matrix:
         java: [8, 11, 17, 21, 25, 26]
         subproject:
@@ -77,6 +79,36 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-
+      - name: Cache Maven wrapper
+        # mvnw installs Maven under ~/.m2/wrapper, outside of the cached
+        # repository, so cache it too instead of downloading it from Maven
+        # Central in every job.
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.m2/wrapper
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('**/.mvn/wrapper/maven-wrapper.properties') }}
+      - name: Download Maven
+        working-directory: ${{ matrix.subproject }}
+        if: |
+          ( matrix.subproject == 'safe/java-lang-foreign-memorysegment' && matrix.java >= 22 )
+          || ( matrix.subproject == 'safe/java-lang-webservice' && matrix.java >= 17 )
+          || ( matrix.subproject == 'safe/java-lang-foreign-webservice' && matrix.java >= 22 )
+          || ( matrix.subproject == 'unsafe/jdk-internal-misc-unsafe' && matrix.java >= 11 )
+          || ( matrix.subproject == 'unsafe/sun-misc-unsafe' && matrix.java >= 8 )
+          || ( matrix.subproject == 'unsafe/sun-misc-unsafe-webservice' && matrix.java >= 17 )
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          # Maven Central sometimes answers 403 to GitHub runners and mvnw
+          # only retries 5xx and 429 responses, so retry the download here.
+          for i in 1 2 3; do
+            if ./mvnw --version; then
+              exit 0
+            fi
+            sleep $((i * 20))
+          done
+          ./mvnw --version
       - name: Set MAVEN_CLI_EXTRA_OPTS for JDK 8
         if: matrix.java == 8
         shell: bash
@@ -156,6 +188,29 @@ jobs:
           key: ${{ runner.os }}-plugins-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-plugins-maven-
+      - name: Cache Maven wrapper
+        # mvnw installs Maven under ~/.m2/wrapper, outside of the cached
+        # repository, so cache it too instead of downloading it from Maven
+        # Central in every job.
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.m2/wrapper
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('**/.mvn/wrapper/maven-wrapper.properties') }}
+      - name: Download Maven
+        working-directory: spotbugs
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          # Maven Central sometimes answers 403 to GitHub runners and mvnw
+          # only retries 5xx and 429 responses, so retry the download here.
+          for i in 1 2 3; do
+            if ./mvnw --version; then
+              exit 0
+            fi
+            sleep $((i * 20))
+          done
+          ./mvnw --version
       - name: Build with Maven
         working-directory: spotbugs
         shell: bash
