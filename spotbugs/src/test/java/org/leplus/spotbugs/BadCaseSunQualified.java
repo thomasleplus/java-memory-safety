@@ -8,8 +8,6 @@ import java.lang.reflect.Field;
  * {@code Unsafe} and invokes the {@code putAddress} method, which can lead to undefined behavior
  * and should be avoided in production code. Use of {@code sun.misc.Unsafe} is discouraged as it
  * relies on internal APIs that are not guaranteed to be present or stable across Java versions.
- *
- * @throws Exception if reflection fails or access to the field is denied
  */
 class BadCaseSunQualified {
 

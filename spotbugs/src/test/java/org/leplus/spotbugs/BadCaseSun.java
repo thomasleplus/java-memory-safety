@@ -10,8 +10,6 @@ import sun.misc.Unsafe;
  * instance of {@code sun.misc.Unsafe} and performs a direct memory operation via {@code
  * putAddress}. Such usage can lead to JVM crashes, memory corruption, or security vulnerabilities,
  * and should be avoided in production code.
- *
- * @throws Exception if reflection or memory access fails
  */
 class BadCaseSun {
 
